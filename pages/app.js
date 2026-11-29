@@ -611,6 +611,7 @@
     const headerEl = document.getElementById('siteHeader');
     const chapterRailEl = document.getElementById('chapterRail');
     const collageLayer = document.getElementById('collageLayer');
+    const blockStage = document.getElementById('blockStage');
     const blockRig = document.getElementById('blockRig');
     const blockAura = document.getElementById('blockAura');
     const blockShadow = document.getElementById('blockShadow');
@@ -644,7 +645,8 @@
 
     // Build Hero Minecraft Collage DOM
     let collageNodes = [];
-    let isMobileMode = window.innerWidth <= 860;
+    const singleColumn = window.matchMedia('(max-width: 860px)');
+    let isMobileMode = singleColumn.matches;
 
     function buildCollage() {
       collageLayer.innerHTML = '';
@@ -765,7 +767,7 @@
       const sy = window.scrollY;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const nextMobile = vw <= 860;
+      const nextMobile = singleColumn.matches;
       if (nextMobile !== isMobileMode) {
         isMobileMode = nextMobile;
         buildCollage();
@@ -961,22 +963,22 @@
     cubeWrapper.addEventListener('pointercancel', endDrag);
 
     /* Reveal chapters smoothly with IntersectionObserver */
-    const revealEls = document.querySelectorAll('.chapter-copy');
     if ('IntersectionObserver' in window && !prefersReducedMotion) {
       const revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
+              entry.target.classList.remove('is-reveal-pending');
               revealObserver.unobserve(entry.target);
             }
           });
         },
         { threshold: 0.16, rootMargin: '0px 0px -60px 0px' }
       );
-      revealEls.forEach((el) => revealObserver.observe(el));
-    } else {
-      revealEls.forEach((el) => el.classList.add('is-visible'));
+      document.querySelectorAll('.chapter-copy').forEach((el) => {
+        el.classList.add('is-reveal-pending');
+        revealObserver.observe(el);
+      });
     }
 
     /* Chapter rail click navigation */
@@ -1027,39 +1029,14 @@
         return { x: window.innerWidth * 0.68, y: window.innerHeight * 0.5, size: 204, progress: 0 };
       }
 
-      // On single-column mobile layouts, ride cleanly inside each chapter's reserved slot above its copy
-      // and swoop smoothly into the next slot during the scroll band between chapters (zero text overlap!).
+      // In a single column the rig sits inside the nearest slot and scrolls with it.
       if (isMobileMode) {
-        const vh = window.innerHeight;
-        let activeIdx = 0;
-        for (let i = 0; i < slotMetrics.length - 1; i++) {
-          const a = slotMetrics[i];
-          const b = slotMetrics[i + 1];
-          const midScroll = (a.docY + b.docY) * 0.5 - vh * 0.48;
-          const halfBand = 150;
-          if (sy < midScroll - halfBand) {
-            activeIdx = i;
-            break;
-          }
-          if (sy <= midScroll + halfBand) {
-            const u = clamp((sy - (midScroll - halfBand)) / (halfBand * 2), 0, 1);
-            const e = easeInOutCubic(u);
-            return {
-              x: lerp(a.docX, b.docX, e),
-              y: lerp(a.docY - sy, b.docY - sy, e),
-              size: lerp(a.size, b.size, e),
-              progress: i + u,
-            };
-          }
-          activeIdx = i + 1;
-        }
-        const cur = slotMetrics[activeIdx];
-        return {
-          x: cur.docX,
-          y: cur.docY - sy,
-          size: cur.size,
-          progress: activeIdx,
-        };
+        const viewCenter = sy + window.innerHeight * 0.48;
+        const activeIdx = slotMetrics.findIndex((slot, index) => {
+          const next = slotMetrics[index + 1];
+          return !next || viewCenter < (slot.docY + next.docY) * 0.5;
+        });
+        return { x: 0, y: 0, size: slotMetrics[activeIdx].size, progress: activeIdx };
       }
 
       const first = slotMetrics[0];
@@ -1321,9 +1298,13 @@
       // Scroll-driven target
       const target = computeScrollTarget(sy);
       const smooth = prefersReducedMotion ? 1 : 1 - Math.exp(-11.5 * dt);
+      const stage = isMobileMode ? slots[target.progress] : blockStage;
+      const stageChanged = blockRig.parentElement !== stage;
+      if (stageChanged) stage.appendChild(blockRig);
+      const positionSmooth = stageChanged ? 1 : smooth;
 
-      state.x = lerp(state.x, target.x, smooth);
-      state.y = lerp(state.y, target.y, smooth);
+      state.x = lerp(state.x, target.x, positionSmooth);
+      state.y = lerp(state.y, target.y, positionSmooth);
       state.size = lerp(state.size, target.size, smooth);
       state.morph = lerp(state.morph, target.progress, smooth);
 
@@ -1387,6 +1368,7 @@
 
     // Kick off first paint immediately
     renderCubeFaces(state.morph);
+    blockStage.hidden = false;
     requestAnimationFrame(tick);
   }
 

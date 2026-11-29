@@ -420,6 +420,12 @@ button:focus-visible {
   will-change: transform;
 }
 
+.stage-slot > .block-rig {
+  top: 50%;
+  left: 50%;
+  z-index: 15;
+}
+
 .block-aura {
   position: absolute;
   width: 440px;
@@ -604,14 +610,14 @@ button:focus-visible {
   z-index: 20;
   max-width: 536px;
   text-wrap: pretty;
-  opacity: 0;
-  transform: translateY(24px);
   transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
 }
 
-.chapter-copy.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-copy.is-reveal-pending:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 .chapter-media-right .chapter-copy {
@@ -888,7 +894,7 @@ button:focus-visible {
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
     gap: 8px;
   }
@@ -923,6 +929,7 @@ button:focus-visible {
 
   .chapter {
     min-height: auto;
+    overflow-x: clip;
     padding: 84px 0;
   }
 
@@ -932,7 +939,7 @@ button:focus-visible {
   }
 
   .chapter-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -980,8 +987,6 @@ button:focus-visible {
   }
 
   .chapter-copy {
-    opacity: 1;
-    transform: none;
     transition: none;
   }
 }

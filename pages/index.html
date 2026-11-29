@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文</a>
@@ -37,8 +37,8 @@
   </header>
 
   <!-- Floating 3D Morphing Block Stage -->
-  <div class="block-stage" id="blockStage" aria-hidden="true">
-    <div class="block-rig" id="blockRig">
+  <div class="block-stage" id="blockStage" hidden>
+    <div class="block-rig" id="blockRig" aria-hidden="true">
       <div class="block-aura" id="blockAura"></div>
       <div class="block-particles" id="blockParticles"></div>
       <div class="block-shadow" id="blockShadow"></div>
@@ -271,6 +271,6 @@ python3 sdk/examples/demo.py</code></pre>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
 </body>
 </html>
