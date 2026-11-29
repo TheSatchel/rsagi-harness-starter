@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Top face: bright plains grass (true 1:1:1 isometric cube, edge = 12.4) -->
+  <polygon points="16,3.6 26.74,9.8 16,16 5.26,9.8" fill="#70BD3C"/>
+  <!-- Subtle pixel grass highlights on top -->
+  <polygon points="16,3.6 21.37,6.7 16,9.8 10.63,6.7" fill="#7FD047" opacity="0.55"/>
+  <polygon points="16,9.8 21.37,12.9 16,16 10.63,12.9" fill="#5EA62E" opacity="0.4"/>
+  <polygon points="21.37,6.7 26.74,9.8 21.37,12.9 16,9.8" fill="#68B235" opacity="0.45"/>
+
+  <!-- Left face: sunlit dirt + overhanging grass lip -->
+  <polygon points="5.26,9.8 16,16 16,28.4 5.26,22.2" fill="#8C6242"/>
+  <!-- Subtle dirt texture blocks on left -->
+  <polygon points="7.95,17.5 10.63,19.05 10.63,22.15 7.95,20.6" fill="#7B5437"/>
+  <polygon points="10.63,22.15 13.32,23.7 13.32,26.8 10.63,25.25" fill="#9A6F4D"/>
+  <polygon points="13.32,17.5 16,19.05 16,22.15 13.32,20.6" fill="#765034"/>
+  <!-- Grass overhang shadow + vibrant jagged grass fringe on left -->
+  <polygon points="5.26,13.6 7.95,15.15 7.95,16.9 10.63,18.45 10.63,16.5 13.32,18.05 13.32,19.9 16,21.45 16,19.6 13.32,18.05 13.32,16.2 10.63,14.65 10.63,15.8 7.95,14.25 7.95,12.8 5.26,11.25" fill="#5D3E28" opacity="0.55"/>
+  <polygon points="5.26,9.8 16,16 16,19.9 13.32,18.35 13.32,19.6 10.63,18.05 10.63,16.1 7.95,14.55 7.95,16.1 5.26,14.55" fill="#5AA12C"/>
+
+  <!-- Right face: shaded dirt + overhanging grass lip -->
+  <polygon points="16,16 26.74,9.8 26.74,22.2 16,28.4" fill="#6E4B31"/>
+  <!-- Subtle dirt texture blocks on right -->
+  <polygon points="18.68,20.6 21.37,19.05 21.37,22.15 18.68,23.7" fill="#5F3F28"/>
+  <polygon points="21.37,16.0 24.05,14.45 24.05,17.55 21.37,19.1" fill="#7C5639"/>
+  <polygon points="21.37,22.15 24.05,20.6 24.05,23.7 21.37,25.25" fill="#5A3B25"/>
+  <!-- Grass overhang shadow + shaded jagged grass fringe on right -->
+  <polygon points="16,19.9 18.68,18.35 18.68,19.6 21.37,18.05 21.37,16.1 24.05,14.55 24.05,15.8 26.74,14.25 26.74,13.1 24.05,14.65 24.05,13.4 21.37,14.95 21.37,16.9 18.68,18.45 18.68,17.2 16,18.75" fill="#462E1D" opacity="0.55"/>
+  <polygon points="16,16 26.74,9.8 26.74,13.9 24.05,15.45 24.05,14.1 21.37,15.65 21.37,17.6 18.68,19.15 18.68,17.9 16,19.45" fill="#488522"/>
+</svg>

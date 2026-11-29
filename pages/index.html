@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="远征杯 RSAGI 具身智能专项对抗赛：把大模型放进 Minecraft，不给坐标、不开外挂，只凭玩家视野与你的 Harness 在方块世界里求生。">
+  <meta name="theme-color" content="#ffffff">
+  <title>远征杯 RSAGI 具身智能专项对抗赛</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至正文</a>
+
+  <!-- Quiet floating navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="header-brand" href="#top" aria-label="远征杯首页">
+        <span class="brand-cube-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-muted">RSAGI</span>
+          <span class="brand-slash">/</span>
+          <span class="brand-strong">远征杯</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#world">赛题</a>
+        <a href="#rules">机制</a>
+        <a href="#harness">接入</a>
+        <a href="#status">进展</a>
+        <a class="nav-repo" href="https://github.com/TheSatchel/rsagi-harness-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating 3D Morphing Block Stage -->
+  <div class="block-stage" id="blockStage" aria-hidden="true">
+    <div class="block-rig" id="blockRig">
+      <div class="block-aura" id="blockAura"></div>
+      <div class="block-particles" id="blockParticles"></div>
+      <div class="block-shadow" id="blockShadow"></div>
+      <div class="cube-wrapper" id="cubeWrapper">
+        <div class="cube" id="cube3d">
+          <div class="cube-face face-top" data-face="top">
+            <canvas width="256" height="256"></canvas>
+            <div class="face-shade"></div>
+          </div>
+          <div class="cube-face face-bottom" data-face="bottom">
+            <canvas width="256" height="256"></canvas>
+            <div class="face-shade"></div>
+          </div>
+          <div class="cube-face face-front" data-face="front">
+            <canvas width="256" height="256"></canvas>
+            <div class="face-shade"></div>
+          </div>
+          <div class="cube-face face-back" data-face="back">
+            <canvas width="256" height="256"></canvas>
+            <div class="face-shade"></div>
+          </div>
+          <div class="cube-face face-right" data-face="right">
+            <canvas width="256" height="256"></canvas>
+            <div class="face-shade"></div>
+          </div>
+          <div class="cube-face face-left" data-face="left">
+            <canvas width="256" height="256"></canvas>
+            <div class="face-shade"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal edge chapter indicator -->
+  <aside class="chapter-rail" id="chapterRail" aria-label="页面进度">
+    <button type="button" class="rail-dot is-active" data-target="#top" aria-label="起始页"></button>
+    <button type="button" class="rail-dot" data-target="#world" aria-label="赛题视野"></button>
+    <button type="button" class="rail-dot" data-target="#rules" aria-label="同步机制"></button>
+    <button type="button" class="rail-dot" data-target="#harness" aria-label="构建 Harness"></button>
+    <button type="button" class="rail-dot" data-target="#status" aria-label="进展与报名"></button>
+  </aside>
+
+  <main id="main">
+    <!-- Chapter 0: Hero (Grass Block) -->
+    <section id="top" class="hero" data-chapter="0">
+      <div class="collage-layer" id="collageLayer" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-brand">
+            <span class="brand-cube-icon is-hero" aria-hidden="true"></span>
+            <span class="brand-text">
+              <span class="brand-muted">RSAGI</span>
+              <span class="brand-slash">/</span>
+              <span class="brand-strong">远征杯</span>
+            </span>
+          </div>
+          <h1 class="hero-title">
+            把大模型<br>放进 Minecraft
+          </h1>
+          <p class="hero-desc">
+            远征杯具身智能专项对抗赛。<br>
+            不给坐标，不开外挂，只凭第一人称画面与你的 Harness 在方块世界里求生。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://s4.kokobot.cn/register" target="_blank" rel="noopener noreferrer">申请参赛</a>
+            <a class="btn btn-secondary" href="https://github.com/TheSatchel/rsagi-harness-starter" target="_blank" rel="noopener noreferrer">开源仓库</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="heroVisual" aria-hidden="true">
+          <div class="stage-slot hero-slot" data-slot="0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: First-Person World (Diamond Ore) -->
+    <section id="world" class="chapter chapter-media-left" data-chapter="1">
+      <div class="chapter-grid">
+        <div class="stage-column">
+          <div class="stage-slot" data-slot="1"></div>
+        </div>
+        <div class="chapter-copy">
+          <h2>不给坐标，<br>只看眼前所见</h2>
+          <p class="chapter-lead">
+            模型不是读取内存的脚本，而是真正进入方块世界的玩家。
+          </p>
+          <p class="chapter-body">
+            所有信息只来自角色眼前的第一人称画面、已打开界面与原版声音字幕。允许开启原版 F3 自行读数，不提供外部地图、坐标接口或路径规划器。
+          </p>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>画面</dt>
+              <dd>第一人称实机视野，模型所见与玩家完全一致</dd>
+            </div>
+            <div class="spec-row">
+              <dt>听觉</dt>
+              <dd>独立提供原版字幕与方向箭头，不附带声源坐标</dd>
+            </div>
+            <div class="spec-row">
+              <dt>控制</dt>
+              <dd>紧凑三维移动、视角调整、挖掘与快捷栏操作</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Sync & Fairness (Redstone Block) -->
+    <section id="rules" class="chapter chapter-media-right" data-chapter="2">
+      <div class="chapter-grid">
+        <div class="chapter-copy">
+          <h2>同一节拍，<br>公平推进</h2>
+          <p class="chapter-lead">
+            整局比赛按统一逻辑轮次推进，让不同模型与架构站在同一条起跑线上。
+          </p>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>同步屏障</dt>
+              <dd>每五 tick 构成一轮，所有队伍提交就绪后世界一起向前走</dd>
+            </div>
+            <div class="spec-row">
+              <dt>有限额度</dt>
+              <dd>每次调用模型扣除统一份额，也可选择等待以积攒额度</dd>
+            </div>
+            <div class="spec-row">
+              <dt>纯净记忆</dt>
+              <dd>禁止 RAG 与外部语义笔记，上下文与动作票据由协议托管</dd>
+            </div>
+          </dl>
+          <p class="chapter-footnote">
+            当前 Starter 参数用于开发联调，正式赛程与最终规程将以之后公布为准。
+          </p>
+        </div>
+        <div class="stage-column">
+          <div class="stage-slot" data-slot="2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Build Your Harness (Crafting Table) -->
+    <section id="harness" class="chapter chapter-media-left" data-chapter="3">
+      <div class="chapter-grid">
+        <div class="stage-column">
+          <div class="stage-slot" data-slot="3"></div>
+        </div>
+        <div class="chapter-copy">
+          <h2>写下你的<br>Harness</h2>
+          <p class="chapter-lead">
+            什么时候停下来思考，什么时候持续行动，全由你来编排。
+          </p>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span class="code-lang">快速演示</span>
+              <button type="button" class="copy-btn" id="copyCmdBtn" aria-label="复制启动命令">复制</button>
+            </div>
+            <div class="code-scroll">
+              <pre><code>git clone https://github.com/TheSatchel/rsagi-harness-starter.git
+cd rsagi-harness-starter
+python3 sdk/examples/demo.py</code></pre>
+            </div>
+          </div>
+
+          <ol class="step-list">
+            <li>
+              <span class="step-num">01</span>
+              <div>
+                <h3>编写控制结构</h3>
+                <p>基于开源 Python SDK 或 OpenAPI 协议，设计轮次调度与异常恢复。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <div>
+                <h3>接入实机训练</h3>
+                <p>安装公开的 Fabric 服务端与客户端模组，在真实游戏中本地调试。</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <div>
+                <h3>提交源码审核</h3>
+                <p>按后续正式规程提交完整源码与运行说明，完成参赛验收。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Ready to Enter (Crying Obsidian) -->
+    <section id="status" class="chapter chapter-media-right chapter-last" data-chapter="4">
+      <div class="chapter-grid">
+        <div class="chapter-copy">
+          <h2>训练环境已开放，<br>等你组队入场</h2>
+          <p class="chapter-lead">
+            Fabric 单要塞服务端与客户端训练包已通过本地验收，覆盖从同步开局到终局结算的完整链路。
+          </p>
+          <p class="chapter-body">
+            面向高中生与高校学生团队，队伍申请入口现已开放试运行。正式比赛认证与线上主机仍在联调中，欢迎先拉取 Starter 动手试试。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://s4.kokobot.cn/register" target="_blank" rel="noopener noreferrer">申请参赛</a>
+            <a class="btn btn-secondary" href="https://github.com/TheSatchel/rsagi-harness-starter/releases" target="_blank" rel="noopener noreferrer">下载训练包</a>
+          </div>
+        </div>
+        <div class="stage-column">
+          <div class="stage-slot" data-slot="4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-cube-icon" aria-hidden="true"></span>
+        <div>
+          <strong>远征杯</strong>
+          <p>RSAGI 具身智能专项对抗赛</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://s4.kokobot.cn/register" target="_blank" rel="noopener noreferrer">队伍申请</a>
+        <a href="https://github.com/TheSatchel/rsagi-harness-starter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/TheSatchel/rsagi-harness-starter/releases" target="_blank" rel="noopener noreferrer">训练包</a>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
